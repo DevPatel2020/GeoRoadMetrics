@@ -1,0 +1,79 @@
+# Documentation files (keep only README.md)
+GETTING_STARTED.md
+QUICKSTART.md
+TECHNICAL_DOCS.md
+PROJECT_SUMMARY.md
+BUGFIXES.md
+TROUBLESHOOTING.md
+FINAL_STATUS.md
+BUG_FIX_SUMMARY.md
+
+# Output files and results
+outputs/
+cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python build artifacts
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Logs
+*.log
+
+# Data files (generated)
+*.geojson
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+
+# Images (generated)
+*.png
+*.jpg
+*.jpeg
+*.svg
+
+# HTML (generated)
+*.html
+
+# CSV/JSON results (generated)
+analysis_results.json
+area_by_type.csv
+
+# Environment
+.env
+
+# Except example outputs (if you add examples folder later)
+!examples/*.png
+!examples/*.html
