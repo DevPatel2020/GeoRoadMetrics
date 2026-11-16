@@ -1,0 +1,42 @@
+{
+    "cities": [
+        {
+            "name": "Berlin, Germany",
+            "short": "Berlin",
+            "tier": 1,
+            "country": "Germany",
+            "est_segments": 220000,
+            "est_time_min": 15
+        },
+        {
+            "name": "Amsterdam, Netherlands",
+            "short": "Amsterdam",
+            "tier": 1,
+            "country": "Netherlands",
+            "est_segments": 55000,
+            "est_time_min": 8
+        },
+        {
+            "name": "Vienna, Austria",
+            "short": "Vienna",
+            "tier": 1,
+            "country": "Austria",
+            "est_segments": 130000,
+            "est_time_min": 12
+        }
+    ],
+    "metadata": {
+        "total_cities": 3,
+        "region": "Europe",
+        "total_est_segments": 405000,
+        "total_est_time_min": 35,
+        "reason": "3 cities is optimal: enough variety (3 countries), ~400K segments for ML, ~35 min download. Adding more cities beyond 3 gives diminishing returns for academic ML projects.",
+        "osm_coverage": {
+            "smoothness": "10-30%",
+            "surface": "60-80%",
+            "lanes": "50-70%",
+            "maxspeed": "70-85%",
+            "lit": "20-40%"
+        }
+    }
+}

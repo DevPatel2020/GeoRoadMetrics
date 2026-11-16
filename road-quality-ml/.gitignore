@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+env/
+.env/
+
+# Data files (large)
+data/raw/*.geojson
+data/osm_cache/
+
+# Model files (large)
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Output files (optional — keep maps)
+# outputs/

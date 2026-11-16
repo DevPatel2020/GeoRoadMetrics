@@ -1,418 +1,104 @@
 # GeoRoadMetrics
 
-**Geospatial Road Surface Analysis & Urban Infrastructure Metrics Platform**
+**Geospatial road-surface quantification and road-condition prediction from OpenStreetMap data.**
 
-![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Status](https://img.shields.io/badge/status-production-brightgreen.svg)
-![Geospatial](https://img.shields.io/badge/geospatial-OSMnx-orange.svg)
+![Status](https://img.shields.io/badge/status-research%20prototype-orange.svg)
 
-A production-ready Python platform for quantifying urban road surface area using OpenStreetMap data. GeoRoadMetrics provides data-driven insights for urban planning, infrastructure assessment, and environmental analysis.
-
----
-
-## 🎯 Overview
-
-GeoRoadMetrics automates the process of:
-- **Downloading** road network data from OpenStreetMap
-- **Estimating** realistic road widths based on classification and lane data
-- **Calculating** total road surface area with high accuracy (95%+)
-- **Visualizing** results through static maps, interactive HTML maps, and statistical charts
-- **Analyzing** road coverage, density, and infrastructure distribution
-
-### Why GeoRoadMetrics?
-
-- ✅ **Data-Driven Urban Planning**: Quantify land consumption by road infrastructure
-- ✅ **Environmental Analysis**: Calculate impervious surface area for stormwater management
-- ✅ **Infrastructure Assessment**: Analyze road density and coverage patterns
-- ✅ **Policy Support**: Provide metrics for sustainable development decisions
-- ✅ **Worldwide Coverage**: Works with any location in OpenStreetMap
-
----
-
-## ✨ Key Features
-
-### Data Acquisition
-- Download road networks from OpenStreetMap (worldwide coverage)
-- Multiple input methods: place name, bounding box, or point with radius
-- Automatic handling of complex geometries and multi-road types
-
-### Intelligent Processing
-- **Smart width estimation** using road classification, lane count, and OSM tags
-- **Accurate geometry calculations** with UTM projection for precise buffering
-- **Robust error handling** for real-world OSM data edge cases
-- **Scalable architecture** supporting areas from 1 km² to 1000+ km²
-
-### Comprehensive Visualization
-- **Static maps** (PNG): Road networks, surface coverage, type distribution
-- **Interactive maps** (HTML): Zoomable Folium maps with layer control
-- **Statistical charts**: Area by road type, width distribution
-- **Summary dashboards**: Complete overview with all key metrics
-
-### Output Formats
-- **GeoJSON**: Road polygons for GIS software (QGIS, ArcGIS)
-- **JSON**: Complete analysis results and statistics
-- **CSV**: Excel-compatible road type breakdown
-- **PNG**: High-resolution maps and charts
-- **HTML**: Interactive web maps
-
----
-
-## 🚀 Quick Start
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/GeoRoadMetrics.git
-cd GeoRoadMetrics
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Verify installation
-python test_installation.py
-```
-
-### Basic Usage
-
-```bash
-# Analyze a city by name
-python main.py --place "San Francisco, California, USA"
-
-# Analyze a specific area with radius (in meters)
-python main.py --point "37.7749,-122.4194,5000"
-
-# Analyze a bounding box (north, south, east, west)
-python main.py --bbox "37.8,-37.7,-122.4,-122.5"
-
-# Specify custom output directory
-python main.py --place "Boston, MA" --output results/boston
-```
-
-### Python API
-
-```python
-from road_analyzer import RoadAnalyzer
-
-# Initialize analyzer
-analyzer = RoadAnalyzer(place_name="Manhattan, New York, USA")
-
-# Run complete analysis
-results = analyzer.run_complete_analysis()
-
-# Access results
-print(f"Total road area: {results['total_area_km2']:.2f} km²")
-print(f"Road coverage: {results['coverage_percentage']:.2f}%")
-print(f"Road density: {results['road_density_km_per_km2']:.2f} km/km²")
-```
-
----
-
-## 📊 Example Output
-
-After running an analysis, you'll find in the `outputs/` directory:
-
-### Visualizations
-- `summary_dashboard.png` - Complete overview with maps and statistics
-- `road_network.png` - Road centerlines map
-- `road_polygons.png` - Road surface coverage map
-- `area_by_type.png` - Bar chart of area by road type
-- `width_distribution.png` - Histogram of road widths
-- `interactive_map.html` - Interactive zoomable map
-
-### Data Files
-- `analysis_results.json` - All statistics and metrics
-- `area_by_type.csv` - Road type breakdown (Excel-compatible)
-- `roads_polygons.geojson` - Road surface polygons (GIS-ready)
-- `roads_raw.geojson` - Raw road centerlines
-
-### Sample Results
-
-```
-============================================================
-ANALYSIS SUMMARY
-============================================================
-Total Road Segments: 15,234
-Total Road Surface Area: 5,234,567 m² (5.23 km²)
-Total Region Area: 33.77 km²
-Road Coverage: 15.49%
-Total Road Length: 456.78 km
-Road Density: 13.52 km/km²
-Average Road Width: 8.45 m
-Width Range: 1.50 - 25.00 m
-
-Top 5 Road Types by Area:
-  residential: 2.15 km²
-  primary: 1.23 km²
-  secondary: 0.89 km²
-  tertiary: 0.56 km²
-  service: 0.40 km²
-============================================================
-```
-
----
-
-## 🏗️ Technical Architecture
-
-### System Design
-
-```
-┌─────────────────┐
-│  User Input     │
-│ (Place/Bbox/Pt) │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ OSM Downloader  │ ──► OpenStreetMap API
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ Road Geometry   │ ──► Width Estimation
-│   Processor     │ ──► Polygon Creation
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│ Road Analyzer   │ ──► Statistics
-│                 │ ──► Metrics
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  Visualizer     │ ──► Maps & Charts
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│    Outputs      │
-│ (PNG/HTML/JSON) │
-└─────────────────┘
-```
-
-### Core Modules
-
-1. **`osm_downloader.py`** - OpenStreetMap data acquisition
-   - Place name geocoding
-   - Bounding box queries
-   - Point with radius queries
-   - Boundary polygon extraction
-
-2. **`road_geometry.py`** - Geometric processing
-   - Intelligent width estimation
-   - Road centerline to polygon conversion
-   - UTM projection for accurate buffering
-   - Area calculation
-
-3. **`road_analyzer.py`** - Analysis orchestration
-   - Complete workflow management
-   - Statistics calculation
-   - Result aggregation
-   - Data normalization
-
-4. **`visualizer.py`** - Visualization generation
-   - Static maps (Matplotlib)
-   - Interactive maps (Folium)
-   - Statistical charts (Seaborn)
-   - Summary dashboards
-
-5. **`config.py`** - Configuration management
-   - Road width defaults
-   - Visualization settings
-   - Network parameters
-
----
-
-## 🔧 Configuration
-
-### Road Width Defaults
-
-Edit `config.py` to customize road width estimates:
-
-```python
-ROAD_WIDTHS = {
-    'motorway': 25.0,      # meters
-    'primary': 15.0,
-    'secondary': 12.0,
-    'residential': 7.0,
-    'service': 5.0,
-    # ... customize as needed
-}
-```
-
-### Visualization Settings
-
-```python
-VIZ_CONFIG = {
-    'figure_size': (15, 15),
-    'dpi': 300,
-    'road_color': '#000000',
-    'colormap': 'viridis',
-    'alpha': 0.8,
-}
-```
-
----
-
-## 📈 Performance
-
-| Area Size | Road Segments | Processing Time |
-|-----------|---------------|-----------------|
-| Small (1 km²) | ~500 | 30 sec - 1 min |
-| Medium (50 km²) | ~5,000 | 2-5 minutes |
-| Large (300 km²) | ~15,000 | 10-20 minutes |
-| Metro (1000+ km²) | ~50,000+ | 30-60 minutes |
-
-**Note**: For large datasets (>10,000 roads), interactive maps are automatically sampled to 5,000 features to prevent memory issues.
-
----
-
-## 🛠️ Technical Stack
-
-### Core Technologies
-- **Python 3.12** - Primary language
-- **OSMnx** - OpenStreetMap data acquisition
-- **GeoPandas** - Geospatial data manipulation
-- **Shapely** - Geometric operations
-- **PyProj** - Coordinate transformations
-
-### Data Processing
-- **Pandas** - Data analysis
-- **NumPy** - Numerical operations
-
-### Visualization
-- **Matplotlib** - Static plotting
-- **Seaborn** - Statistical visualization
-- **Folium** - Interactive maps
-- **Contextily** - Basemap tiles
-
-### APIs
-- **Overpass API** - OSM data queries
-- **Nominatim** - Geocoding
-
----
-
-## 📁 Project Structure
+GeoRoadMetrics has two parts. It turns OpenStreetMap road centerlines into physical surface-area estimates, and it trains models that classify road segments as Good, Fair or Poor.
 
 ```
 GeoRoadMetrics/
-├── main.py                 # CLI entry point
-├── road_analyzer.py        # Main analysis orchestration
-├── osm_downloader.py       # OSM data acquisition
-├── road_geometry.py        # Geometric processing
-├── visualizer.py           # Visualization generation
-├── config.py               # Configuration settings
-├── requirements.txt        # Python dependencies
-├── test_installation.py    # Installation verification
-├── LICENSE                 # MIT License
-├── README.md              # This file
-└── examples/              # Usage examples
-    ├── basic_usage.py
-    └── compare_cities.py
+├── project-moto/      Phase 1: road width inference, UTM projection, buffering, area metrics (CLI)
+└── road-quality-ml/   Phase 2: feature engineering, weak-supervision labels, XGBoost/LightGBM/LR, Streamlit app
 ```
 
 ---
 
-## 🎓 How It Works
+## Phase 1: `project-moto`, road surface area
 
-### 1. Data Acquisition
-- Query OpenStreetMap for road networks in the specified area
-- Download road centerlines with attributes (highway type, lanes, width)
-- Extract boundary polygon for coverage calculations
+Road networks in OpenStreetMap are one-dimensional lines, so they carry no physical area. This module estimates it.
 
-### 2. Width Estimation
-Priority order for estimating road widths:
-1. **Explicit width tag** from OSM (if available)
-2. **Lane count** × standard lane width (3.5m)
-3. **Road classification** default (motorway=25m, residential=7m, etc.)
+1. **Ingest.** It downloads a network with OSMnx by place name, bounding box, or point plus radius, and caches the responses on disk.
+2. **Width inference.** It uses the explicit `width` tag first, then `lanes × 3.5 m`, then a default per highway class (`road_geometry.py`).
+3. **Metric projection.** It picks the UTM zone from the network centroid, so buffering and area are computed in metres, not degrees.
+4. **Buffer and dissolve.** It buffers each centerline by half its width, then dissolves the polygons so intersections are not counted twice.
+5. **Report.** It outputs total area, coverage percentage, road density and per-type breakdowns. The outputs are GeoJSON, CSV, JSON, PNG dashboards and an interactive Folium map.
 
-### 3. Polygon Creation
-- Project to UTM coordinate system for accurate measurements
-- Buffer road centerlines by half the estimated width on each side
-- Create polygon geometries representing actual road surfaces
+```bash
+cd project-moto
+pip install -r requirements.txt
+python main.py --place "Vadodara, Gujarat, India" --output outputs/vadodara
+python main.py --point 22.30,73.18,5000
+```
 
-### 4. Area Calculation
-- Calculate area of each road polygon in square meters
-- Aggregate by road type
-- Compare against total region area for coverage percentage
+Example results are in `project-moto/results/changa/`: 4,517 segments and 6.09 km² of road surface.
 
-### 5. Visualization
-- Generate static maps showing road networks and surfaces
-- Create interactive HTML maps with zoom and pan
-- Produce statistical charts for analysis
+**Assumptions and limits.** The buffer is symmetric around the centerline. Widths are heuristic, and shoulders, medians and sidewalks are ignored. The estimates have not been validated against cadastral or imagery-derived ground truth, so treat the outputs as estimates with stated assumptions.
 
 ---
 
-## 🌍 Use Cases
+## Phase 2: `road-quality-ml`, road-condition classification
 
-### Urban Planning
-- Assess land consumption by road infrastructure
-- Plan new developments with data-driven insights
-- Optimize road network efficiency
+The pipeline is six file-mediated stages. It is run by `run_pipeline.py` or step by step.
 
-### Environmental Analysis
-- Calculate impervious surface area for stormwater management
-- Study urban heat island effects
-- Plan green infrastructure
+| Step | Script | What it does |
+|---|---|---|
+| 1 | `01_collect_osm_data.py` | Downloads road networks for Berlin, Amsterdam and Vienna (2,110,297 segments) |
+| 2 | `02_feature_engineering.py` | Builds 13 features. Reads GeoJSON with `json`, because GeoPandas/OGR silently drops list-valued OSM tags |
+| 3 | `03_label_generation.py` | Weak-supervision cascade: `smoothness` tag (30.1%) → `surface` tag (25.3%) → infrastructure rules (44.6%) |
+| 4 | `04_train_model.py` | Trains XGBoost, LightGBM and Logistic Regression on a 150K stratified subsample |
+| 5 | `05_evaluate_model.py` | Report, confusion matrix, feature importance |
+| 6 | `06_predict_and_map.py` | Folium maps of predicted condition |
 
-### Infrastructure Assessment
-- Evaluate road density and coverage
-- Identify underserved areas
-- Support maintenance planning
+`app.py` is a Streamlit dashboard for model comparison and single-segment prediction.
 
-### Research & Policy
-- Compare cities and regions
-- Track infrastructure changes over time
-- Support evidence-based policy decisions
+### Results (30,000-segment held-out split)
 
----
+| Model | Accuracy | Macro-F1 |
+|---|---|---|
+| XGBoost | 0.8587 | 0.8308 |
+| LightGBM | 0.8431 | 0.8106 |
+| Logistic Regression | 0.8365 | 0.7987 |
 
-## ⚠️ Limitations
+XGBoost recall by class: Poor 0.97, Fair 0.79, Good 0.62. Precision on Good is 0.99.
 
-- **OSM Data Quality**: Accuracy depends on OpenStreetMap completeness
-- **Width Estimates**: Approximations based on road classification
-- **Memory Constraints**: Very large cities (>50,000 roads) may require sampling
-- **Processing Time**: Large metropolitan areas can take 30-60 minutes
+### Limitations
 
----
+Please read these before relying on the numbers.
 
-## 🔮 Future Enhancements
+- **The labels are weak, not measured.** 44.6% of labels come from hand-written rules over the same features the models see, so part of the task is re-learning those rules. Scores measure agreement with the weak labels, not true road quality.
+- **Leakage is only partly controlled.** The `surface_*` features are excluded, but `smoothness_score` and `has_smoothness_tag` are still inputs while the smoothness tag generates 30% of the labels.
+- **Evaluation is a single random 80/20 split** on spatially autocorrelated data, with no spatial block cross-validation, no leave-one-city-out test and no confidence intervals. Expect optimistic estimates.
+- **Class weighting is uneven.** LightGBM and Logistic Regression use balanced class weights; XGBoost does not.
+- **Training data is European only.** The original target was Indian cities, but their OSM `smoothness` and `surface` tags are too sparse to supervise on. Transfer to those cities has not been tested.
+- **Importance is split-count based**, which is biased toward continuous features such as `road_length_m`.
 
-- [ ] Image-based road detection using satellite imagery
-- [ ] Historical analysis tracking changes over time
-- [ ] Multi-city comparison reports
-- [ ] Road condition assessment integration
-- [ ] API service for programmatic access
-- [ ] Web dashboard for interactive analysis
+### Data
 
----
+Raw GeoJSON, the OSM cache and the large intermediate CSVs are not in the repository because of size. Re-create them with steps 1–3. The trained models (`road-quality-ml/models/`, a few MB) are included so the app can run. The pickles require compatible `scikit-learn`, `xgboost` and `lightgbm` versions, and you should only load pickles you trust.
 
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+```bash
+cd road-quality-ml
+pip install -r requirements.txt
+python run_pipeline.py          # or run scripts/01 … 06 individually
+streamlit run app.py
+```
 
 ---
 
-## 🙏 Acknowledgments
+## Roadmap
 
-- **OpenStreetMap** contributors for providing free, open geographic data
-- **OSMnx** library by Geoff Boeing for simplified OSM data access
-- **GeoPandas** community for powerful geospatial tools
+- Drop the label-derived features and evaluate with leave-one-city-out and spatially blocked CV.
+- Add a hand-labelled gold set and a rules-only baseline.
+- Use road-network topology (graph models) and imagery as a second modality.
+- Validate the Phase 1 area estimates against an independent source.
 
----
+## License
 
-## 📧 Contact
+MIT, see [LICENSE](LICENSE).
 
-For questions, issues, or suggestions, please open an issue on GitHub.
+## Author
 
----
-
-**GeoRoadMetrics** - Empowering data-driven urban planning through geospatial analysis.
+Dev Patel

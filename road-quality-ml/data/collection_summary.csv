@@ -1,0 +1,4 @@
+city,country,tier,segments,smoothness_pct,surface_pct,lanes_pct,status,time_sec
+Berlin,Germany,1,1468444,35.6,73.3,6.5,success,2207.6
+Amsterdam,Netherlands,1,186082,22.6,57.1,19.2,success,176.2
+Vienna,Austria,1,455771,15.4,66.1,6.7,success,348.0
